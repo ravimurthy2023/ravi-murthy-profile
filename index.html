@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi N. Murthy — Engineering Director | AI Platforms, Embedded &amp; MLOps Dashboard</title>
+  <meta name="description" content="Interactive Executive Technical Profile, Operating Playbook & Resume Dashboard for Ravi N. Murthy — Associate Director of Software Infrastructure, Wharton CTO Executive Program." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='monospace' font-weight='700' font-size='22'%3ERNM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=2.4" />
+</head>
+<body>
+  <!-- Ambient Background Mesh -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Sticky Top Command Bar -->
+  <header class="topbar no-print" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RNM</div>
+        <div class="brand-meta">
+          <span class="brand-name" id="nav-name">Ravi N. Murthy</span>
+          <span class="brand-sub">AI Platforms · Embedded · MLOps · Executive Profile</span>
+        </div>
+      </div>
+
+      <!-- 4-Tab Segmented View Switcher -->
+      <nav class="view-switcher" role="tablist" aria-label="Dashboard Views">
+        <button class="view-tab active" role="tab" aria-selected="true" data-view="dashboard" id="tab-dashboard">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Bento Dashboard</span>
+        </button>
+        <button class="view-tab" role="tab" aria-selected="false" data-view="operations" id="tab-operations">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Day-to-Day &amp; Ops</span>
+        </button>
+        <button class="view-tab" role="tab" aria-selected="false" data-view="resume" id="tab-resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Executive Resume</span>
+        </button>
+        <button class="view-tab private-tab hidden" role="tab" aria-selected="false" data-view="jobsearch" id="tab-jobsearch">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Job Search</span>
+        </button>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="topbar-actions">
+        <div class="search-wrap" id="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="global-search" placeholder="Filter: Triton, MuJoCo, DPDK, JetBot..." aria-label="Filter profile by keyword" autocomplete="off" />
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        </div>
+
+        <button class="icon-btn" id="theme-toggle" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle Dark or Light Theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="btn-primary" id="btn-print" type="button" title="Print or Save ATS-Ready PDF Resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Active Filter Status Banner -->
+  <div class="filter-banner no-print hidden" id="filter-banner" role="status" aria-live="polite">
+    <div class="filter-banner-inner">
+      <div class="filter-banner-text">
+        <span class="pulse-dot"></span>
+        <span id="filter-status-label">Filtering by domain</span>
+      </div>
+      <button class="btn-ghost-sm" id="btn-clear-filters" type="button">Reset Filters</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- ==================== VIEW 1: BENTO DASHBOARD ==================== -->
+    <section id="dashboard-view" class="tab-view active" aria-label="Technical Profile Bento Dashboard">
+
+      <!-- ROW 1: HERO PROFILE + 6-METRIC KPI BENTO CLUSTER -->
+      <div class="bento-grid">
+        <!-- Executive Identity Hero Card -->
+        <article class="bento-card hero-card col-7">
+          <div class="hero-top">
+            <div class="hero-identity">
+              <div class="avatar-ring">
+                <div class="avatar-core">RNM</div>
+                <span class="status-indicator" title="Active Executive Leader"></span>
+              </div>
+              <div>
+                <div class="badge-row">
+                  <span class="exec-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    Wharton CTO Program '25
+                  </span>
+                  <span class="org-pill">Boston Dynamics · Stretch</span>
+                  <span class="reloc-pill">Open to Relocation</span>
+                </div>
+                <h1 class="hero-name" id="hero-name">Ravi N. Murthy</h1>
+                <p class="hero-headline" id="hero-headline"></p>
+                <p class="hero-tenure" id="hero-tenure"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-bio-wrap">
+            <p class="hero-summary" id="hero-summary"></p>
+            <button class="text-link-btn" id="toggle-bio" type="button" aria-expanded="false">Read full executive summary →</button>
+          </div>
+
+          <div class="hero-contact-bar">
+            <button class="contact-chip" data-copy="ravinmurthy@gmail.com" title="Click to copy email">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>ravinmurthy@gmail.com</span>
+            </button>
+            <button class="contact-chip" data-copy="(603) 320-4796" title="Click to copy phone">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>(603) 320-4796</span>
+            </button>
+            <a class="contact-chip link-chip" href="https://linkedin.com/in/ravimurthy" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>linkedin.com/in/ravimurthy</span>
+            </a>
+            <span class="contact-chip static">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Hudson, NH</span>
+            </span>
+            <a class="contact-chip" id="download-pdf-hero" href="Resume-Ravi-N-Murthy.pdf" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Original PDF</span>
+            </a>
+          </div>
+
+          <!-- Domain Lens Filter Chips -->
+          <div class="domain-filter-row">
+            <span class="filter-label">Focus Lens:</span>
+            <div class="domain-chips" id="domain-chips" role="group" aria-label="Filter dashboard by technical domain"></div>
+          </div>
+        </article>
+
+        <!-- 6-Tile Impact KPI Bento Cluster -->
+        <div class="kpi-cluster col-5" id="kpi-cluster" aria-label="Key Executive Metrics"></div>
+      </div>
+
+      <!-- ROW 2: 6-AXIS COMPETENCY RADAR + TWO-PERIOD ORG BLUEPRINT -->
+      <div class="bento-grid">
+        <!-- Interactive Competency Radar Card -->
+        <article class="bento-card col-5 radar-card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Capability Index</span>
+              <h2 class="card-title">Core Competency Radar</h2>
+            </div>
+            <span class="mono-pill">6 Pillars</span>
+          </div>
+
+          <div class="radar-stage" id="radar-stage"></div>
+          <div class="pillar-inspector" id="pillar-inspector"></div>
+        </article>
+
+        <!-- Org Evolution & Platform Ownership Card -->
+        <article class="bento-card col-7 org-card">
+          <div class="card-header wrap-header">
+            <div>
+              <span class="eyebrow">Boston Dynamics · Stretch Robotics</span>
+              <h2 class="card-title">Organization Evolution &amp; Scope</h2>
+            </div>
+            <div class="segmented-mini" id="org-period-switcher" role="tablist" aria-label="Organization time period">
+              <button class="seg-mini-btn active" type="button" data-org-period="current">Jul 2026+ (28 FT)</button>
+              <button class="seg-mini-btn" type="button" data-org-period="preReorg">2022–Jul '26 (~35 Peak)</button>
+            </div>
+          </div>
+
+          <p class="org-period-summary" id="org-period-summary"></p>
+
+          <div class="org-blueprint">
+            <div class="org-root-node">
+              <div class="org-root-badge" id="org-root-badge"></div>
+              <div class="org-root-title" id="org-root-title"></div>
+              <div class="org-root-sub" id="org-root-sub"></div>
+            </div>
+
+            <div class="org-connector" aria-hidden="true">
+              <div class="conn-trunk"></div>
+              <div class="conn-bar"></div>
+            </div>
+
+            <div class="org-teams-grid" id="org-teams-grid"></div>
+          </div>
+
+          <div class="org-detail-panel" id="org-detail-panel"></div>
+        </article>
+      </div>
+
+      <!-- ROW 3: FLAGSHIP SYSTEMS & PERSONAL LAB ARCHITECTURES -->
+      <section class="section-block" aria-labelledby="systems-heading">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Production Platforms &amp; Hands-On Labs</span>
+            <h2 class="section-title" id="systems-heading">Flagship Systems &amp; Technical Architectures</h2>
+          </div>
+          <span class="section-hint">Click any architecture card for full deep-dive</span>
+        </div>
+        <div class="systems-grid" id="systems-grid"></div>
+      </section>
+
+      <!-- ROW 4: CAREER TIMELINE + EDUCATION & TECH MATRIX -->
+      <div class="bento-grid">
+        <!-- Experience & Career Timeline -->
+        <article class="bento-card col-8 experience-card">
+          <div class="card-header wrap-header">
+            <div>
+              <span class="eyebrow">25+ Year Trajectory</span>
+              <h2 class="card-title">Engineering Leadership Experience</h2>
+            </div>
+            <div class="company-tabs" id="company-tabs" role="tablist" aria-label="Filter experience by company"></div>
+          </div>
+
+          <div class="tenure-bar-wrap" id="tenure-bar-wrap" aria-label="Career timeline overview"></div>
+          <div class="experience-list" id="experience-list"></div>
+        </article>
+
+        <!-- Right Sidebar Stack: Education + Open-Source/Lab Highlight + Interactive Tech Matrix -->
+        <div class="col-4 sidebar-stack">
+          <article class="bento-card education-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Academic &amp; Executive</span>
+                <h2 class="card-title">Education &amp; Credentials</h2>
+              </div>
+            </div>
+            <div class="education-list" id="education-list"></div>
+          </article>
+
+          <article class="bento-card oss-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Outside the Day Job</span>
+                <h2 class="card-title">Independent AI &amp; Robotics</h2>
+              </div>
+              <button class="text-link-btn" type="button" id="jump-lab-btn" style="margin:0">Lab Blueprint →</button>
+            </div>
+            <div class="oss-metrics-row">
+              <div class="oss-stat">
+                <span class="oss-num">345</span>
+                <span class="oss-lbl">Claude Skills</span>
+              </div>
+              <div class="oss-stat">
+                <span class="oss-num">93</span>
+                <span class="oss-lbl">AI Agents</span>
+              </div>
+              <div class="oss-stat">
+                <span class="oss-num">78</span>
+                <span class="oss-lbl">Plugins</span>
+              </div>
+            </div>
+            <p class="oss-desc">Curated open-source Claude Code library, custom ReAct coding agent on the Anthropic API, Proxmox/K3s home private cloud (160 GB ECC + RTX 3090), and C++17 JetBot TeleOp-to-ML platform.</p>
+          </article>
+
+          <article class="bento-card tech-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Hands-On Stack</span>
+                <h2 class="card-title">Technology &amp; Governance Matrix</h2>
+              </div>
+              <span class="mono-pill">Click to filter</span>
+            </div>
+            <div class="tech-groups" id="tech-groups"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DAY-TO-DAY & LEADERSHIP OPS ==================== -->
+    <section id="operations-view" class="tab-view" aria-label="Day-to-Day Executive Operations and Leadership Playbook">
+      <div class="view-intro-banner">
+        <div>
+          <span class="eyebrow">Executive Operating System · External-Safe</span>
+          <h2 class="section-title">Day-to-Day Execution, Leadership Playbook &amp; Lab Architecture</h2>
+          <p class="view-intro-sub">How Ravi operates a 28-person safety-critical robotics &amp; AI platform org—from daily standups and release trains to hands-on vs. delegated boundaries, production ML models, and his personal private-cloud lab.</p>
+        </div>
+      </div>
+
+      <!-- Typical Day 8-Block Flow -->
+      <article class="bento-card col-12" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Daily Execution Flow</span>
+            <h2 class="card-title">A Typical Executive Day at Boston Dynamics</h2>
+          </div>
+          <span class="mono-pill accent-cyan">8 Core Blocks</span>
+        </div>
+        <div class="day-grid" id="typical-day-grid"></div>
+      </article>
+
+      <!-- Hands-On vs Delegated Split + Operating Cadence -->
+      <div class="bento-grid">
+        <article class="bento-card col-7">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Operating Boundaries</span>
+              <h2 class="card-title">Hands-On Ownership vs. Led Through Managers</h2>
+            </div>
+            <span class="mono-pill">Hybrid Model</span>
+          </div>
+          <div class="split-matrix" id="hands-on-matrix"></div>
+        </article>
+
+        <article class="bento-card col-5">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Governance Cadence</span>
+              <h2 class="card-title">Operating Rhythm</h2>
+            </div>
+            <span class="mono-pill">Continuous → Annual</span>
+          </div>
+          <div class="rhythm-list" id="operating-rhythm-list"></div>
+        </article>
+      </div>
+
+      <!-- 5-Tier Validation Funnel + Perception ML Model Portfolio -->
+      <div class="bento-grid">
+        <article class="bento-card col-5">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Quality Philosophy</span>
+              <h2 class="card-title">5-Tier Validation Funnel</h2>
+            </div>
+            <span class="mono-pill accent-cyan">Desk → Fleet</span>
+          </div>
+          <p class="org-period-summary">"Find defects at the desk, not on the warehouse floor." Built pre-reorg to catch regressions in seconds on every PR before touching hardware.</p>
+          <div class="funnel-stack" id="validation-funnel"></div>
+        </article>
+
+        <article class="bento-card col-7">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Perception &amp; ML Registry</span>
+              <h2 class="card-title">Production Model Portfolio (2 Hardware Generations)</h2>
+            </div>
+            <span class="mono-pill">Content-Hash ONNX + TensorRT</span>
+          </div>
+          <div class="table-wrap" id="model-portfolio-wrap"></div>
+        </article>
+      </div>
+
+      <!-- Leadership Playbook (How I Lead) -->
+      <article class="bento-card col-12" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Management Philosophy</span>
+            <h2 class="card-title">How I Run Engineering Organizations</h2>
+          </div>
+          <span class="mono-pill">9 Core Principles</span>
+        </div>
+        <div class="principles-grid" id="principles-grid"></div>
+      </article>
+
+      <!-- Personal Lab: Two-Network & Hardware Architecture -->
+      <article class="bento-card col-12" id="personal-lab-blueprint">
+        <div class="card-header wrap-header">
+          <div>
+            <span class="eyebrow">Hands-On Engineering Mirror of Production</span>
+            <h2 class="card-title">Home Private Cloud &amp; JetBot TeleOp-to-ML Architecture</h2>
+          </div>
+          <span class="mono-pill accent-cyan">Proxmox VE 9.1 · K3s · RTX 3090 · Jetson C++17</span>
+        </div>
+        <p class="org-period-summary">A self-hosted private cloud on enterprise hardware paired with a C++17 Jetson Nano robot platform—mirroring the Stretch stack end to end (edge data collection → MinIO S3 → RTX 3090 PyTorch ImitationNet → MLflow → ONNX → multi-arch Harbor/Jenkins deploy).</p>
+        <div class="lab-network-strip" id="lab-network-strip"></div>
+        <div class="lab-hw-grid" id="lab-hw-grid"></div>
+        <div class="lab-status-box" id="lab-status-box"></div>
+      </article>
+    </section>
+
+    <!-- ==================== VIEW 3: PRINT-READY EXECUTIVE RESUME ==================== -->
+    <section id="resume-view" class="tab-view" aria-label="Print-Ready Executive Resume">
+      <div class="resume-toolbar no-print">
+        <div class="resume-toolbar-left">
+          <span class="eyebrow">ATS-Friendly Print Layout · External-Safe</span>
+          <span class="resume-toolbar-sub">Updated with anonymized Director-scope results, two-phase Boston Dynamics scope &amp; personal projects</span>
+        </div>
+        <div class="resume-toolbar-actions">
+          <button class="btn-secondary" id="btn-copy-summary" type="button">Copy Executive Summary</button>
+          <a class="btn-secondary" href="Resume-Ravi-N-Murthy.pdf" download>Download Original PDF</a>
+          <button class="btn-primary" id="btn-print-resume" type="button">Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <article class="resume-sheet" id="resume-sheet"></article>
+    </section>
+
+    <!-- ==================== VIEW 4: PRIVATE JOB SEARCH COMMAND CENTER ==================== -->
+    <section id="jobsearch-view" class="tab-view no-print" aria-label="Private Job Search Pipeline Tracker">
+      <div class="private-notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div>
+          <strong>Private Personal Workspace</strong> — Loaded from local-only <code>private-jobsearch.js</code> (gitignored and excluded from public deployments and Print / PDF exports).
+        </div>
+      </div>
+
+      <!-- Target Positioning + Pipeline KPIs -->
+      <div class="bento-grid">
+        <article class="bento-card col-7" id="js-target-card"></article>
+        <div class="kpi-cluster col-5" id="js-kpi-cluster"></div>
+      </div>
+
+      <!-- Pipeline Filter & Cards -->
+      <article class="bento-card col-12">
+        <div class="card-header wrap-header">
+          <div>
+            <span class="eyebrow">Active Executive Pipeline</span>
+            <h2 class="card-title">Target Companies, Applications &amp; Interview Prep</h2>
+          </div>
+          <div class="company-tabs" id="js-status-tabs" role="tablist" aria-label="Filter job opportunities by status"></div>
+        </div>
+        <div class="js-grid" id="js-opportunities-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Architecture Deep-Dive Drawer / Modal -->
+  <div class="drawer-backdrop hidden no-print" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel" id="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow" id="drawer-org"></span>
+          <h3 class="drawer-title" id="drawer-title"></h3>
+        </div>
+        <button class="icon-btn" id="drawer-close" type="button" aria-label="Close architecture details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <span>Ravi N. Murthy · Executive Technical Profile, Operating Playbook &amp; Resume Dashboard</span>
+      <span>Standalone HTML/CSS/JS · Press <kbd>/</kbd> to search</span>
+    </div>
+  </footer>
+
+  <script src="profile-data.js?v=2.4"></script>
+  <script src="private-jobsearch.js?v=2.4"></script>
+  <script src="app.js?v=2.4"></script>
+</body>
+</html>

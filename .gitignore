@@ -1,0 +1,11 @@
+# Local-only private job search workspace (never commit or push)
+private-jobsearch.js
+private-*.js
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

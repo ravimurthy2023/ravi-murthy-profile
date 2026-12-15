@@ -1,0 +1,50 @@
+name: Deploy Static Profile to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage public-only static assets
+        run: |
+          mkdir -p _site
+          cp index.html styles.css profile-data.js app.js .nojekyll _site/
+          if [ -f "Resume-Ravi-N-Murthy.pdf" ]; then
+            cp "Resume-Ravi-N-Murthy.pdf" _site/
+          fi
+          # Safety check: fail if any private file accidentally exists in the staged output
+          if ls _site/private-*.js 1> /dev/null 2>&1; then
+            echo "ERROR: Private data file detected in _site/. Aborting deploy."
+            exit 1
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
