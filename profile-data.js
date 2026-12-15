@@ -368,7 +368,7 @@ window.PROFILE_DATA = {
         "Full-Time Annotation"
       ],
       details: [
-        "Maintains production models across 2 hardware generations: 2D box detection, stereo 3D box detection, barcode detection, pick-space segmentation, trailer-type classification, stereo depth, box-placement policy, and trajectory warm-start.",
+        "Maintains production models across multiple hardware generations: 2D box detection, stereo 3D box detection, barcode detection, pick-space segmentation, trailer-type classification, stereo depth, box-placement policy, and trajectory warm-start.",
         "Pins deployed models by cryptographic content hash (single shared ONNX weight set with hardware-specific prebuilt TensorRT engines) and retrains box detectors daily on a Kubernetes GPU cluster.",
         "Fuses RGB/depth cameras, 2D lidars, and 1D ToF gripper sensors using classical + ML methods for environment perception, localization, and grasp intelligence.",
         "Converted the contract annotation workforce into full-time employees under a dedicated second-line annotation manager; restructuring GPU/CPU scheduling to pipeline next-task perception with current execution."
@@ -792,7 +792,7 @@ window.PROFILE_DATA = {
         {
           lead: "Perception, ML Platform & Full-Time Annotation Conversion",
           domain: "mlops",
-          text: "Lead the full perception-to-manipulation stack: environment world modeling (RGB/depth cameras, 2D lidar, 1D ToF sensors), 2D & stereo 3D box detection, barcode detection, pick-space segmentation, trailer classification, stereo depth, grasp intelligence, sensor calibration, Triton serving, content-hash pinned ONNX/TensorRT models across 2 hardware generations, and daily K8s GPU retraining. Converted contract annotators to full-time staff under a dedicated manager."
+          text: "Lead the full perception-to-manipulation stack: environment world modeling (RGB/depth cameras, 2D lidar, 1D ToF sensors), 2D & stereo 3D box detection, barcode detection, pick-space segmentation, trailer classification, stereo depth, grasp intelligence, sensor calibration, Triton serving, content-hash pinned ONNX/TensorRT models across multiple hardware generations, and daily K8s GPU retraining. Converted contract annotators to full-time staff under a dedicated manager."
         },
         {
           lead: "Trailer Unload Application & Fleet Connectivity",
