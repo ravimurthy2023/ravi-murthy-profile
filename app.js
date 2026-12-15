@@ -734,7 +734,6 @@
         <thead>
           <tr>
             <th>Production Model</th>
-            <th>Hardware Gen</th>
             <th>Delivery &amp; Retraining</th>
           </tr>
         </thead>
@@ -744,7 +743,6 @@
               (m) => `
             <tr>
               <td>${escapeHtml(m.model)}</td>
-              <td><span class="hw-badge">${escapeHtml(m.hwGen)}</span></td>
               <td>${escapeHtml(m.delivery)}</td>
             </tr>`
             )
